@@ -82,7 +82,9 @@ sudo apt-get update
 sudo apt-get install --yes --no-install-recommends osmium-tool
 
 echo "Pobieram aktualny wyciąg OpenStreetMap Polski."
+# Geofabrik supports byte ranges; keep partial data and resume on retries.
 curl --fail --location --retry 5 --retry-delay 3 --connect-timeout 20 --max-time 1800 \
+  --continue-at - \
   "$POLAND_PBF_URL" --output "$POLAND_PBF"
 
 LAST_MODIFIED="$(curl --fail --silent --show-error --location --head --max-time 30 "$POLAND_PBF_URL" \
