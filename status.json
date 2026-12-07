@@ -1,12 +1,1 @@
-﻿{
-    "schema":  1,
-    "state":  "current",
-    "message":  "Audyt dla biezacego GTFS jest juz opublikowany",
-    "checkedAtUtc":  "2026-09-22T08:32:08.2695710Z",
-    "gtfsSha256":  "ab9f9a0abf5902e718600202bb9d87cd287c03cac4ee8ddda03064f15bb3171f",
-    "summary":  {
-                    "totalShapes":  449,
-                    "approvedShapes":  399,
-                    "rejectedShapes":  50
-                }
-}
+{"schema":1,"state":"published","message":"Wygenerowano audyt manewrów dla dokładnego archiwum GTFS","checkedAtUtc":"2026-12-07T13:18:46.8340325Z","gtfsSha256":"06f4c6cd97854a5aea4b46e0d1f547cce970fa5635d588980d029544a1a89ebc","summary":{"totalShapes":449,"approvedShapes":394,"rejectedShapes":55},"dataSources":{"osmAttribution":"© OpenStreetMap contributors","osmLicense":"Open Database License (ODbL) v1.0","osmCopyrightUrl":"https://www.openstreetmap.org/copyright","processing":"GTFS shapes matched to the OpenStreetMap road network; only audited shapes receive maneuver instructions."},"osmDataDate":"2026-12-07"}
