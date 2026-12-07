@@ -49,9 +49,9 @@ if len(latitudes) < 2:
 
 margin = 0.10
 bbox = ",".join(f"{value:.6f}" for value in (
-    min(longitudes) - margin,
+    max(-180.0, min(longitudes) - margin),
     max(-90.0, min(latitudes) - margin),
-    max(180.0, max(longitudes) + margin),
+    min(180.0, max(longitudes) + margin),
     min(90.0, max(latitudes) + margin),
 ))
 with open(archive_path, "rb") as stream:
