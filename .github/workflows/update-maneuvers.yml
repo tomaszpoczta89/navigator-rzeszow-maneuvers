@@ -1,6 +1,12 @@
 name: Audyt manewrów GTFS — Rzeszów
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/update-maneuvers.yml"
+      - "tools/**"
   schedule:
     - cron: "19 3,9,15,21 * * *"
   workflow_dispatch:
