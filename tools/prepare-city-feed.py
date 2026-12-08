@@ -202,11 +202,14 @@ def inspect_archive(archive, feed_id, service_date):
                          "tripCountWithGeometry": 0, "tripCountWithoutGeometry": trip_count,
                          "tripShapeCount": len(trip_shapes), "geometryShapeCount": 0,
                          "missingGeometryShapeCount": len(trip_shapes), "pointCount": 0,
+                         "outOfPolandPointCount": 0, "outOfPolandShapeCount": 0,
                          "bbox": None, "firstCoordinates": None}
     geometry_ids = set()
     points_by_shape = {}
     latitudes, longitudes = [], []
     point_count = 0
+    out_of_poland_point_count = 0
+    out_of_poland_shape_ids = set()
     shapes_text = io.TextIOWrapper(archive.open(shape_name), encoding="utf-8-sig", newline="")
     for row in csv.DictReader(shapes_text):
         shape_id = str(row.get("shape_id", "")).strip()
@@ -222,9 +225,13 @@ def inspect_archive(archive, feed_id, service_date):
         sequence = int(row.get("shape_pt_sequence", "0") or "0")
         points_by_shape.setdefault(shape_id, []).append((sequence, lon, lat))
         geometry_ids.add(shape_id)
-        latitudes.append(lat)
-        longitudes.append(lon)
         point_count += 1
+        if 48.0 <= lat <= 56.0 and 13.0 <= lon <= 25.0:
+            latitudes.append(lat)
+            longitudes.append(lon)
+        else:
+            out_of_poland_point_count += 1
+            out_of_poland_shape_ids.add(shape_id)
     usable = {shape_id: sorted(points) for shape_id, points in points_by_shape.items() if len(points) >= 2}
     if not usable:
         return archive, {"state": "no_trip_geometry", "tripCount": trip_count,
@@ -233,7 +240,9 @@ def inspect_archive(archive, feed_id, service_date):
                          "tripCountWithGeometry": 0, "tripCountWithoutGeometry": trip_count,
                          "tripShapeCount": len(trip_shapes), "geometryShapeCount": len(geometry_ids),
                          "missingGeometryShapeCount": len(trip_shapes - geometry_ids),
-                         "pointCount": point_count, "bbox": None, "firstCoordinates": None}
+                         "pointCount": point_count, "outOfPolandPointCount": out_of_poland_point_count,
+                         "outOfPolandShapeCount": len(out_of_poland_shape_ids),
+                         "bbox": None, "firstCoordinates": None}
     margin = 0.10
     bbox = ",".join(f"{value:.6f}" for value in (
         max(-180.0, min(longitudes) - margin),
@@ -253,6 +262,8 @@ def inspect_archive(archive, feed_id, service_date):
                      "tripShapeCount": len(trip_shapes), "geometryShapeCount": len(geometry_ids),
                      "missingGeometryShapeCount": len(trip_shapes - geometry_ids),
                      "usableGeometryShapeCount": len(usable), "pointCount": point_count,
+                     "outOfPolandPointCount": out_of_poland_point_count,
+                     "outOfPolandShapeCount": len(out_of_poland_shape_ids),
                      "bbox": bbox, "firstCoordinates": first_coordinates}
 
 def main():
@@ -310,6 +321,8 @@ def main():
                 "tripShapeCount": stats["tripShapeCount"],
                 "geometryShapeCount": stats["geometryShapeCount"],
                 "missingGeometryShapeCount": stats["missingGeometryShapeCount"],
+                "outOfPolandPointCount": stats["outOfPolandPointCount"],
+                "outOfPolandShapeCount": stats["outOfPolandShapeCount"],
                 "pointCount": stats["pointCount"]
             }
         }
