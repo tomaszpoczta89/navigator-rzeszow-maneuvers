@@ -84,7 +84,7 @@ def candidates_for(feed_id, service_date):
         urls = [urllib.parse.urljoin("https://bip.mzk-gorzow.com.pl/gtfs.html", x.replace("&amp;", "&"))
                 for x in matches if "gtfs" in x.lower()]
         urls = [x for x in urls if safe_https(x, "bip.mzk-gorzow.com.pl")]
-        urls.reverse()
+        urls = urls[-1:]
     elif feed_id == "slupsk":
         page = fetch_text("https://zimslupsk.pl/otwarte-dane.html")
         match = re.search(r'href\s*=\s*["\']([^"\']*files/image/transport/[^"\']+\.zip(?:\?[^"\']*)?)["\']', page, re.I)
@@ -152,7 +152,7 @@ def candidates_for(feed_id, service_date):
         matches = re.findall(r'href\s*=\s*["\']([^"\']+GTFS\.zip(?:\?[^"\']*)?)["\']', page, re.I)
         urls = [urllib.parse.urljoin("https://ftp.mpk.siedlce.pl/", x.replace("&amp;", "&"))
                 for x in matches]
-        urls = [x for x in urls if safe_https(x, "ftp.mpk.siedlce.pl")]
+        urls = [x for x in urls if safe_https(x, "ftp.mpk.siedlce.pl")][-1:]
     if not urls:
         raise ValueError("Źródło nie zwróciło bezpiecznego URL GTFS")
     return urls
@@ -188,13 +188,21 @@ def inspect_archive(archive, feed_id, service_date):
     if feed_id in ("poznan", "gzm") and not archive_date_range(archive, service_date):
         raise ValueError("Paczka GTFS nie obejmuje bieżącej daty rozkładu")
     trips_text = io.TextIOWrapper(archive.open(names["trips.txt"]), encoding="utf-8-sig", newline="")
-    trip_shapes = {str(row.get("shape_id", "")).strip() for row in csv.DictReader(trips_text)
-                   if str(row.get("shape_id", "")).strip()}
+    trip_rows = list(csv.DictReader(trips_text))
+    trip_shape_values = [str(row.get("shape_id", "")).strip() for row in trip_rows]
+    trip_shape_ids = [value for value in trip_shape_values if value]
+    trip_shapes = set(trip_shape_ids)
+    trip_count = len(trip_rows)
+    trip_count_with_shape_id = len(trip_shape_ids)
     shape_name = names.get("shapes.txt")
     if not shape_name:
-        return archive, {"state": "no_geometry", "tripCount": None, "tripShapeCount": len(trip_shapes),
-                         "geometryShapeCount": 0, "missingGeometryShapeCount": len(trip_shapes),
-                         "pointCount": 0, "bbox": None, "firstCoordinates": None}
+        return archive, {"state": "no_geometry", "tripCount": trip_count,
+                         "tripCountWithShapeId": trip_count_with_shape_id,
+                         "tripCountWithoutShapeId": trip_count - trip_count_with_shape_id,
+                         "tripCountWithGeometry": 0, "tripCountWithoutGeometry": trip_count,
+                         "tripShapeCount": len(trip_shapes), "geometryShapeCount": 0,
+                         "missingGeometryShapeCount": len(trip_shapes), "pointCount": 0,
+                         "bbox": None, "firstCoordinates": None}
     geometry_ids = set()
     points_by_shape = {}
     latitudes, longitudes = [], []
@@ -219,8 +227,12 @@ def inspect_archive(archive, feed_id, service_date):
         point_count += 1
     usable = {shape_id: sorted(points) for shape_id, points in points_by_shape.items() if len(points) >= 2}
     if not usable:
-        return archive, {"state": "no_trip_geometry", "tripCount": None, "tripShapeCount": len(trip_shapes),
-                         "geometryShapeCount": len(geometry_ids), "missingGeometryShapeCount": len(trip_shapes - geometry_ids),
+        return archive, {"state": "no_trip_geometry", "tripCount": trip_count,
+                         "tripCountWithShapeId": trip_count_with_shape_id,
+                         "tripCountWithoutShapeId": trip_count - trip_count_with_shape_id,
+                         "tripCountWithGeometry": 0, "tripCountWithoutGeometry": trip_count,
+                         "tripShapeCount": len(trip_shapes), "geometryShapeCount": len(geometry_ids),
+                         "missingGeometryShapeCount": len(trip_shapes - geometry_ids),
                          "pointCount": point_count, "bbox": None, "firstCoordinates": None}
     margin = 0.10
     bbox = ",".join(f"{value:.6f}" for value in (
@@ -232,9 +244,16 @@ def inspect_archive(archive, feed_id, service_date):
     first_shape = sorted(usable)[0]
     line = usable[first_shape]
     first_coordinates = ";".join(f"{point[1]:.6f},{point[2]:.6f}" for point in (line[0], line[1]))
-    return archive, {"state": "ready", "tripCount": None, "tripShapeCount": len(trip_shapes),
-                     "geometryShapeCount": len(geometry_ids), "missingGeometryShapeCount": len(trip_shapes - geometry_ids),
-                     "pointCount": point_count, "bbox": bbox, "firstCoordinates": first_coordinates}
+    trip_count_with_geometry = sum(1 for shape_id in trip_shape_values if shape_id in usable)
+    return archive, {"state": "ready", "tripCount": trip_count,
+                     "tripCountWithShapeId": trip_count_with_shape_id,
+                     "tripCountWithoutShapeId": trip_count - trip_count_with_shape_id,
+                     "tripCountWithGeometry": trip_count_with_geometry,
+                     "tripCountWithoutGeometry": trip_count - trip_count_with_geometry,
+                     "tripShapeCount": len(trip_shapes), "geometryShapeCount": len(geometry_ids),
+                     "missingGeometryShapeCount": len(trip_shapes - geometry_ids),
+                     "usableGeometryShapeCount": len(usable), "pointCount": point_count,
+                     "bbox": bbox, "firstCoordinates": first_coordinates}
 
 def main():
     parser = argparse.ArgumentParser()
