@@ -179,7 +179,24 @@ try {
     $rejected = 0
     $number = 0
     $base = $OsrmBaseUrl.TrimEnd("/")
-    $shapeIds = @($groups.Keys | Sort-Object)
+    $tripFile = Join-Path $extract "trips.txt"
+    $tripShapeIds = @{}
+    if (Test-Path -LiteralPath $tripFile) {
+        foreach ($trip in (Import-Csv -LiteralPath $tripFile)) {
+            $tripShapeId = [string]$trip.shape_id
+            if (-not [string]::IsNullOrWhiteSpace($tripShapeId)) {
+                $tripShapeIds[$tripShapeId] = $true
+            }
+        }
+    }
+
+    # Audytuj tylko shape_id faktycznie przypisane do kursów. Zachowaj też
+    # kursowe shape_id bez wierszy w shapes.txt jako jawnie odrzucone.
+    $shapeIds = if ($tripShapeIds.Count -gt 0) {
+        @($tripShapeIds.Keys | Sort-Object)
+    } else {
+        @($groups.Keys | Sort-Object)
+    }
     if (-not [string]::IsNullOrWhiteSpace($ShapeIdFilter)) {
         $shapeIds = @($shapeIds | Where-Object { $_ -eq $ShapeIdFilter })
         if ($shapeIds.Count -ne 1) { throw "Nie znaleziono shape_id: $ShapeIdFilter" }
@@ -191,6 +208,11 @@ try {
     foreach ($shapeId in $shapeIds) {
         $number++
         Write-Progress -Activity "Audyt manewrow GTFS" -Status "$number / $($shapeIds.Count): $shapeId" -PercentComplete (100 * $number / $shapeIds.Count)
+        if (-not $groups.ContainsKey($shapeId)) {
+            $shapeResults[$shapeId] = Reject-Shape "kurs GTFS wskazuje shape_id bez geometrii"
+            $rejected++
+            continue
+        }
         $raw = @($groups[$shapeId] | Sort-Object sequence)
         if ($raw.Count -lt 2) {
             $shapeResults[$shapeId] = Reject-Shape "mniej niz 2 punkty GTFS"

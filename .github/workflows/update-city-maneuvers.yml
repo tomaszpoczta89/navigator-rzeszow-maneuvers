@@ -1,0 +1,168 @@
+name: Audyt manewrów GTFS — wszystkie miasta
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/update-city-maneuvers.yml"
+      - "tools/Build-Maneuvers.ps1"
+      - "tools/prepare-city-feed.py"
+      - "tools/update-city-maneuvers.sh"
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+    inputs:
+      feed_id:
+        description: "Audytuj wszystkie feedy albo wybierz jedno miasto/operatora"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - rzeszow
+          - szczecin
+          - zielona-gora
+          - pabianice
+          - gdansk
+          - gdynia
+          - bydgoszcz
+          - warszawa
+          - kielce
+          - krakow-mpk
+          - krakow-mobilis
+          - lomza
+          - siedlce
+          - torun
+          - wejherowo
+          - radom
+          - elk
+          - kalisz-kla
+          - kalisz-inni
+          - kalisz-pks
+          - legnica
+          - lodz
+          - wroclaw
+          - gorzow
+          - slupsk
+          - poznan
+          - gzm
+
+permissions:
+  contents: write
+
+concurrency:
+  group: all-city-maneuver-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        feed:
+          - rzeszow
+          - szczecin
+          - zielona-gora
+          - pabianice
+          - gdansk
+          - gdynia
+          - bydgoszcz
+          - warszawa
+          - kielce
+          - krakow-mpk
+          - krakow-mobilis
+          - lomza
+          - siedlce
+          - torun
+          - wejherowo
+          - radom
+          - elk
+          - kalisz-kla
+          - kalisz-inni
+          - kalisz-pks
+          - legnica
+          - lodz
+          - wroclaw
+          - gorzow
+          - slupsk
+          - poznan
+          - gzm
+    steps:
+      - name: Pobierz repozytorium
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.feed_id == 'all' || inputs.feed_id == matrix.feed }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Pobierz GTFS i wygeneruj audyt dla wybranego miasta
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.feed_id == 'all' || inputs.feed_id == matrix.feed }}
+        shell: bash
+        env:
+          FEED_ID: ${{ matrix.feed }}
+        run: bash tools/update-city-maneuvers.sh
+
+      - name: Zachowaj wynik audytu do wspólnej publikacji
+        if: ${{ always() && (github.event_name != 'workflow_dispatch' || inputs.feed_id == 'all' || inputs.feed_id == matrix.feed) }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: city-audit-${{ matrix.feed }}
+          path: ${{ runner.temp }}/city-output/
+          if-no-files-found: warn
+          retention-days: 7
+
+  publish:
+    if: always()
+    needs: audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz główną gałąź
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Zbierz zakończone audyty
+        if: always()
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: city-audit-*
+          path: ${{ runner.temp }}/city-artifacts
+          merge-multiple: true
+
+      - name: Opublikuj audyty dla wszystkich gotowych feedów
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(${{ runner.temp }}/city-artifacts/maneuvers-*.json ${{ runner.temp }}/city-artifacts/coverage-*.json)
+          if (("${#files[@]}" == 0)); then
+            echo "Brak nowych plików do publikacji."
+            exit 0
+          fi
+          cp "${files[@]}" "$GITHUB_WORKSPACE/"
+          shopt -s nullglob
+          publish_files=(maneuvers-*.json coverage-*.json)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "${publish_files[@]}"
+          if git diff --cached --quiet; then
+            echo "Pliki są już opublikowane."
+            exit 0
+          fi
+          git commit -m "Publish audited maneuver datasets for city GTFS feeds"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "Audytowane pliki manewrów opublikowano."
+              exit 0
+            fi
+            sleep $((attempt * 3))
+          done
+          echo "Nie udało się wypchnąć opublikowanych plików mimo ponowień." >&2
+          exit 1
