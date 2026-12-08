@@ -17,7 +17,14 @@ import zipfile
 USER_AGENT = "NavigatorRzeszow/1.0"
 BASE = "https://download.geofabrik.de/europe/poland/"
 FEEDS = {
-    "rzeszow": ("Rzeszów • MPK", "podkarpackie", ["https://www.mpkrzeszow.pl/gtfs/latest.zip"]),
+    "rzeszow": ("Rzeszów • MPK", "podkarpackie", [
+        "https://www.mpkrzeszow.pl/gtfs/latest.zip",
+        "http://www.mpkrzeszow.pl/gtfs/latest.zip",
+        "https://mpkrzeszow.pl/gtfs/latest.zip",
+        "http://mpkrzeszow.pl/gtfs/latest.zip",
+        "https://ztm.rzeszow.pl/gtfs/latest.zip",
+        "https://ztm.erzeszow.pl/gtfs/latest.zip",
+    ]),
     "szczecin": ("Szczecin • ZDiTM", "zachodniopomorskie", ["https://www.zditm.szczecin.pl/storage/gtfs/gtfs.zip"]),
     "zielona-gora": ("Zielona Góra • MZK", "lubuskie", ["https://www.mzk.zgora.pl/storage/website/dla_deweloperow_gdttq.zip"]),
     "pabianice": ("Pabianice • MZK", "lodzkie", ["https://gtfs.mzkpabianice.pl/GTFS.zip"]),
