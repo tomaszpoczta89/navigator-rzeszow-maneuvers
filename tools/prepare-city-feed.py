@@ -302,6 +302,11 @@ def main():
             "displayName": display_name, "gtfsSha256": sha, "downloadUrl": final_url,
             "message": "Brak geometrii GTFS używanej przez kursy; nie utworzono komend skrętu.",
             "summary": {
+                "tripCount": stats["tripCount"],
+                "tripCountWithShapeId": stats["tripCountWithShapeId"],
+                "tripCountWithoutShapeId": stats["tripCountWithoutShapeId"],
+                "tripCountWithGeometry": stats["tripCountWithGeometry"],
+                "tripCountWithoutGeometry": stats["tripCountWithoutGeometry"],
                 "tripShapeCount": stats["tripShapeCount"],
                 "geometryShapeCount": stats["geometryShapeCount"],
                 "missingGeometryShapeCount": stats["missingGeometryShapeCount"],
