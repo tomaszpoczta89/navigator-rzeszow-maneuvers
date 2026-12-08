@@ -64,7 +64,9 @@ status = {
         "tripShapeCount": meta["tripShapeCount"],
         "geometryShapeCount": meta["geometryShapeCount"],
         "missingGeometryShapeCount": meta["missingGeometryShapeCount"],
-        "usableGeometryShapeCount": meta.get("usableGeometryShapeCount", 0)
+        "usableGeometryShapeCount": meta.get("usableGeometryShapeCount", 0),
+        "outOfPolandPointCount": meta.get("outOfPolandPointCount", 0),
+        "outOfPolandShapeCount": meta.get("outOfPolandShapeCount", 0)
     }
 }
 with open(sys.argv[2], "w", encoding="utf-8") as stream:
@@ -174,7 +176,9 @@ status = {
         "tripShapeCount": meta["tripShapeCount"],
         "geometryShapeCount": meta["geometryShapeCount"],
         "missingGeometryShapeCount": meta["missingGeometryShapeCount"],
-        "usableGeometryShapeCount": meta.get("usableGeometryShapeCount", 0)
+        "usableGeometryShapeCount": meta.get("usableGeometryShapeCount", 0),
+        "outOfPolandPointCount": meta.get("outOfPolandPointCount", 0),
+        "outOfPolandShapeCount": meta.get("outOfPolandShapeCount", 0)
     }
 }
 if approved > 0:
