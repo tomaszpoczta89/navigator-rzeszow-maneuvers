@@ -81,10 +81,10 @@ sudo apt-get update
 sudo apt-get install --yes --no-install-recommends osmium-tool
 readonly OSM_PBF="$RUNNER_TEMP/osm-$FEED_ID.osm.pbf"
 readonly REGION_PBF="$DATA_DIR/$FEED_ID-region.osm.pbf"
-curl --fail --location --retry 5 --retry-delay 3 --connect-timeout 20 --max-time 1800 \
+curl --fail --location --retry 5 --retry-delay 10 --retry-max-time 300 --retry-connrefused --connect-timeout 20 --max-time 1800 \
   --continue-at - "$OSM_PBF_URL" --output "$OSM_PBF"
 
-LAST_MODIFIED="$(curl --fail --silent --show-error --location --head --max-time 30 "$OSM_PBF_URL" \
+LAST_MODIFIED="$(curl --fail --silent --show-error --location --head --retry 3 --retry-delay 5 --retry-max-time 60 --retry-connrefused --max-time 30 "$OSM_PBF_URL" \
   | tr -d '\r' | awk 'BEGIN { IGNORECASE=1 } /^Last-Modified:/ { sub(/^[^:]*:[[:space:]]*/, ""); print; exit }')"
 if [[ -z "$LAST_MODIFIED" ]]; then
   echo "Geofabrik nie podał daty wyciągu OSM dla $FEED_ID." >&2
