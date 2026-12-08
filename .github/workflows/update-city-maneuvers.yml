@@ -57,7 +57,6 @@ concurrency:
 
 jobs:
   audit:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.feed_id == 'all' || inputs.feed_id == matrix.feed }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -94,18 +93,20 @@ jobs:
           - gzm
     steps:
       - name: Pobierz repozytorium
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.feed_id == 'all' || inputs.feed_id == matrix.feed }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
 
       - name: Pobierz GTFS i wygeneruj audyt dla wybranego miasta
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.feed_id == 'all' || inputs.feed_id == matrix.feed }}
         shell: bash
         env:
           FEED_ID: ${{ matrix.feed }}
         run: bash tools/update-city-maneuvers.sh
 
       - name: Zachowaj wynik audytu do wspólnej publikacji
-        if: always()
+        if: ${{ always() && (github.event_name != 'workflow_dispatch' || inputs.feed_id == 'all' || inputs.feed_id == matrix.feed) }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: city-audit-${{ matrix.feed }}
