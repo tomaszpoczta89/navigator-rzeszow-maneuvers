@@ -19,9 +19,7 @@ BASE = "https://download.geofabrik.de/europe/poland/"
 FEEDS = {
     "rzeszow": ("Rzeszów • MPK", "podkarpackie", [
         "https://www.mpkrzeszow.pl/gtfs/latest.zip",
-        "http://www.mpkrzeszow.pl/gtfs/latest.zip",
         "https://mpkrzeszow.pl/gtfs/latest.zip",
-        "http://mpkrzeszow.pl/gtfs/latest.zip",
         "https://ztm.rzeszow.pl/gtfs/latest.zip",
         "https://ztm.erzeszow.pl/gtfs/latest.zip",
     ]),
