@@ -13,6 +13,8 @@ import sys
 import urllib.parse
 import urllib.request
 import zipfile
+import time
+import urllib.error
 
 USER_AGENT = "NavigatorRzeszow/1.0"
 BASE = "https://download.geofabrik.de/europe/poland/"
@@ -52,19 +54,32 @@ FEEDS = {
 }
 
 def fetch(url, max_bytes=100 * 1024 * 1024):
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        chunks = []
-        size = 0
-        while True:
-            block = response.read(1024 * 1024)
-            if not block:
-                break
-            size += len(block)
-            if size > max_bytes:
-                raise ValueError("GTFS przekracza limit aplikacji 100 MiB")
-            chunks.append(block)
-        return response.geturl(), b"".join(chunks)
+    last_error = None
+    for attempt in range(3):
+        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response:
+                chunks = []
+                size = 0
+                while True:
+                    block = response.read(1024 * 1024)
+                    if not block:
+                        break
+                    size += len(block)
+                    if size > max_bytes:
+                        raise ValueError("GTFS przekracza limit aplikacji 100 MiB")
+                    chunks.append(block)
+                return response.geturl(), b"".join(chunks)
+        except urllib.error.HTTPError as error:
+            if error.code < 500 or attempt == 2:
+                raise
+            last_error = error
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            last_error = error
+            if attempt == 2:
+                raise
+        time.sleep(5 * (attempt + 1))
+    raise last_error
 
 def fetch_text(url):
     return fetch(url, 4_000_000)[1].decode("utf-8", "replace")
