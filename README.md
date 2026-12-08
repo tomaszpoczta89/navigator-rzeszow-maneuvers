@@ -8,7 +8,7 @@ Plik `maneuvers-<sha256>.json` jest generowany dla dokładnego archiwum GTFS i p
 
 Workflow `Audyt manewrów GTFS — Rzeszów` sprawdza oficjalną paczkę MPK co sześć godzin oraz może być uruchomiony ręcznie. Gdy hash GTFS jest już opublikowany, pomija budowanie routingu. Gdy paczka się zmieni, workflow pobiera aktualny wyciąg OSM, buduje własny lokalny OSRM i uruchamia generator z `tools/Build-Maneuvers.ps1`. Nie wysyła tras do publicznego serwera routingu.
 
-Wynik jest publikowany tylko wtedy, gdy zgadza się SHA i schemat, co najmniej 80% przebiegów przejdzie audyt, plik mieści się w limicie aplikacji, a każde odrzucone shape pozostaje oznaczone jako niedostępne dla wskazówek. Aplikacja pozostaje cicha na przebiegach bez zgodnego audytu.
+W starszym workflow Rzeszowa obowiązuje próg co najmniej 80% zatwierdzonych wariantów. Audyt wielomiastowy publikuje bezpieczny wynik częściowy, jeśli zatwierdzono przynajmniej jeden wariant: zatwierdzone shape'y otrzymują podpowiedzi, a odrzucone lub brakujące geometrie pozostają ciche. Zawsze muszą zgadzać się SHA i schemat, a plik musi mieścić się w limicie aplikacji.
 
 Po zmianie GTFS nie trzeba zmieniać kodu prowadzenia w aplikacji: powstaje osobny plik dla nowego SHA. Aplikacja już sprawdza i pobiera brakujący audyt w tle dla dokładnie zainstalowanej paczki.
 
