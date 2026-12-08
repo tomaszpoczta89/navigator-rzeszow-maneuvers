@@ -19,3 +19,13 @@ Po zmianie GTFS nie trzeba zmieniać kodu prowadzenia w aplikacji: powstaje osob
 - Dopasowanie dróg i wyznaczenie manewrów: OSRM, profil `driving`, wersja `5.27.1`.
 
 Generator nie wyprowadza skrętów z samego kąta przebiegu GTFS. Dopasowanie musi przejść kontrole odchylenia, długości, ciągłości i pewności; niepewne lub niezgodne przebiegi otrzymują status `rejected`.
+
+## Audyty dla wszystkich feedów w aplikacji
+
+Workflow `Audyt manewrów GTFS — wszystkie miasta` sprawdza każdą paczkę miasta/operatora z selektora aplikacji raz dziennie oraz po ręcznym uruchomieniu. Dla każdego feedu pobiera dokładny GTFS, pobiera właściwy wyciąg województwa OpenStreetMap i buduje lokalny OSRM. Nie wysyła geometrii tras do publicznego routera.
+
+Wynik jest przypisany do SHA-256 dokładnego archiwum GTFS. Aplikacja już pobiera plik po tym hashu, więc przełączenie miasta nie wymaga osobnego APK ani wspólnej paczki tras. GZM jest jednym feedem używanym przez kilka etykiet miast; Kraków i Kalisz mają osobne feedy operatorów.
+
+Generator liczy wyłącznie `shape_id` wskazane przez kursy GTFS. Każdy taki wariant dostaje wynik `approved` albo `rejected`; braki geometrii są jawnie odrzucane. Bezpieczne częściowe wyniki mogą być publikowane: aplikacja wypowiada komendy tylko dla zatwierdzonych wariantów i milczy dla reszty. Pliki `coverage-<feed>.json` zapisują liczbę kursów, wariantów tras z geometrią oraz wyniki audytu.
+
+Feed bez używanej geometrii, wariant niepasujący do dróg albo dane zbyt niepewne nie otrzymają sztucznych komend. Do poprawienia takich przypadków potrzebna jest prawidłowa geometria GTFS albo osobna ręczna weryfikacja przebiegu.
