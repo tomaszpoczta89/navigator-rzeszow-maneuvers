@@ -56,9 +56,15 @@ status = {
     "displayName": meta["displayName"], "gtfsSha256": meta["gtfsSha256"],
     "downloadUrl": meta["downloadUrl"], "summary": {
         **summary,
+        "tripCount": meta["tripCount"],
+        "tripCountWithShapeId": meta["tripCountWithShapeId"],
+        "tripCountWithoutShapeId": meta["tripCountWithoutShapeId"],
+        "tripCountWithGeometry": meta["tripCountWithGeometry"],
+        "tripCountWithoutGeometry": meta["tripCountWithoutGeometry"],
         "tripShapeCount": meta["tripShapeCount"],
         "geometryShapeCount": meta["geometryShapeCount"],
-        "missingGeometryShapeCount": meta["missingGeometryShapeCount"]
+        "missingGeometryShapeCount": meta["missingGeometryShapeCount"],
+        "usableGeometryShapeCount": meta.get("usableGeometryShapeCount", 0)
     }
 }
 with open(sys.argv[2], "w", encoding="utf-8") as stream:
@@ -160,9 +166,15 @@ status = {
     "downloadUrl": meta["downloadUrl"], "osmDataDate": osm_date,
     "summary": {
         **summary,
+        "tripCount": meta["tripCount"],
+        "tripCountWithShapeId": meta["tripCountWithShapeId"],
+        "tripCountWithoutShapeId": meta["tripCountWithoutShapeId"],
+        "tripCountWithGeometry": meta["tripCountWithGeometry"],
+        "tripCountWithoutGeometry": meta["tripCountWithoutGeometry"],
         "tripShapeCount": meta["tripShapeCount"],
         "geometryShapeCount": meta["geometryShapeCount"],
-        "missingGeometryShapeCount": meta["missingGeometryShapeCount"]
+        "missingGeometryShapeCount": meta["missingGeometryShapeCount"],
+        "usableGeometryShapeCount": meta.get("usableGeometryShapeCount", 0)
     }
 }
 if approved > 0:
