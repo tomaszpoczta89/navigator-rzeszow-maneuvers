@@ -180,8 +180,7 @@ def archive_date_range(archive, service_date):
                         for row in csv.DictReader(text))
     return found
 
-def inspect_archive(data, feed_id, service_date):
-    archive = zipfile.ZipFile(io.BytesIO(data))
+def inspect_archive(archive, feed_id, service_date):
     names = {name.rsplit("/", 1)[-1].lower(): name for name in archive.namelist()}
     for required in ("trips.txt", "stops.txt", "stop_times.txt"):
         if required not in names:
@@ -247,14 +246,11 @@ def main():
     if args.feed_id not in FEEDS:
         raise SystemExit("Nieznany feed_id: " + args.feed_id)
     display_name, zone, _ = FEEDS[args.feed_id]
-    service_date = dt.datetime.now(dt.timezone.utc).astimezone(
-        dt.ZoneInfo("Europe/Warsaw") if hasattr(dt, "ZoneInfo") else dt.timezone.utc).date()
-    # Python 3.11 exposes ZoneInfo in zoneinfo.
     try:
         from zoneinfo import ZoneInfo
         service_date = dt.datetime.now(ZoneInfo("Europe/Warsaw")).date()
     except Exception:
-        pass
+        service_date = dt.datetime.now(dt.timezone.utc).date()
     errors = []
     selected = None
     for url in candidates_for(args.feed_id, service_date):
