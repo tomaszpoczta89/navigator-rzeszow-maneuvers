@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Polityka prywatności aplikacji Nawigacja tras autobusowych.">
+  <meta name="color-scheme" content="dark">
+  <title>Polityka prywatności — Nawigacja tras autobusowych</title>
+  <style>
+    :root { color-scheme: dark; --bg:#07111f; --panel:#101d2d; --panel2:#0b1726; --text:#f4f7fb; --muted:#b7c3d2; --orange:#ff9b18; --line:#2c3b4e; --link:#ffc15a; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(ellipse at top,#14283c 0,#07111f 55%); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+    main { width:min(920px,100% - 28px); margin:36px auto; padding:clamp(20px,5vw,48px); background:rgba(16,29,45,.96); border:1px solid var(--line); border-radius:22px; box-shadow:0 20px 70px #0006; }
+    .eyebrow { color:var(--orange); font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:.3em 0 .25em; font-size:clamp(2rem,6vw,3rem); line-height:1.12; }
+    .updated { color:var(--muted); margin:0 0 2rem; }
+    h2 { margin:2rem 0 .65rem; padding-left:12px; border-left:4px solid var(--orange); font-size:1.25rem; line-height:1.3; }
+    p { margin:.65rem 0; }
+    a { color:var(--link); text-underline-offset:3px; overflow-wrap:anywhere; }
+    a:hover { color:#fff; }
+    .intro { background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+    .table-wrap { overflow-x:auto; margin:1rem 0; border:1px solid var(--line); border-radius:14px; }
+    table { width:100%; min-width:640px; border-collapse:collapse; }
+    th,td { text-align:left; vertical-align:top; padding:14px; border-bottom:1px solid var(--line); }
+    th { background:#16283b; color:#ffd18b; font-size:.92rem; }
+    tr:last-child td { border-bottom:0; }
+    td:first-child { width:27%; font-weight:700; color:#fff; }
+    footer { margin-top:2rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+    @media (max-width:560px) { main { margin:12px auto; border-radius:16px; } body { font-size:15px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Nawigacja tras autobusowych</div>
+    <h1>Polityka prywatności</h1>
+    <p class="updated">Ostatnia aktualizacja: 18 grudnia 2026 r.</p>
+  </header>
+
+  <section class="intro">
+    <h2>1. Administrator i kontakt</h2>
+    <p>Administratorem danych związanych z aplikacją „Nawigacja tras autobusowych” jest Tomasz Pomykała. W sprawach prywatności można napisać na adres: <a href="mailto:tomaszpoczta89@gmail.com">tomaszpoczta89@gmail.com</a>.</p>
+    <p>Aplikacja nie wymaga zakładania konta. Nie zawiera reklam ani własnego systemu analitycznego. Twórca aplikacji nie prowadzi serwera, na który wysyłana byłaby historia przejazdów lub bieżąca pozycja GPS użytkownika.</p>
+  </section>
+
+  <section>
+    <h2>2. Dane używane w nawigacji</h2>
+    <p>Podczas aktywnej nawigacji aplikacja korzysta z dokładnej lokalizacji urządzenia, także gdy ekran jest wygaszony, jeśli użytkownik pozostawił działającą nawigację i przyznał wymagane uprawnienie Androida. Lokalizacja służy do pokazywania położenia pojazdu, dopasowania go do trasy, obliczania odległości od przystanku, uruchamiania ostrzeżeń oraz — gdy funkcja temperatury jest używana — wyboru najbliższej stacji pomiarowej.</p>
+    <p>Na urządzeniu zapisywana jest historia przejazdu: pozycje GPS i czas ich zapisu, prędkość, odchyłka od rozkładu, informacja o wybranej linii, kierunku i kursie oraz nazwy przystanków i zapisane godziny odjazdu. Historia służy wyłącznie funkcjom nawigacji i zakładce „Historia”; nie jest wysyłana do twórcy aplikacji. Przy uruchomieniu aplikacji usuwane są wpisy starsze niż 183 dni. Użytkownik może wcześniej usunąć całą historię w aplikacji.</p>
+    <p>Historia jest przechowywana w prywatnym katalogu aplikacji, z ochroną dostępu zapewnianą przez system Android. Baza historii jest wyłączona z kopii zapasowych Androida. Aplikacja nie stosuje osobnego szyfrowania tej bazy. Ustawienia, wybrane miasto i zapisane stacje radiowe są przechowywane lokalnie; kopia systemowa Androida może obejmować część ustawień zgodnie z konfiguracją urządzenia.</p>
+  </section>
+
+  <section>
+    <h2>3. Dane przekazywane usługom zewnętrznym</h2>
+    <p>Aplikacja łączy się bezpośrednio z usługami wymienionymi poniżej, aby udostępnić wybrane funkcje. Serwery mogą otrzymywać typowe dane techniczne żądania, takie jak adres IP, czas i adres żądania oraz nagłówki połączenia. Twórca aplikacji nie otrzymuje kopii tych żądań. Dostawcy określają własne zasady przetwarzania i przechowywania danych.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Usługa</th><th>Dane przekazywane z urządzenia i cel</th></tr></thead>
+        <tbody>
+          <tr><td>OpenStreetMap / OpenStreetMap Foundation oraz OpenFreeMap</td><td>Żądania mapy zawierają adres żądanego kafelka lub obszaru mapy oraz standardowe dane połączenia. Obszar może wskazywać fragment mapy oglądany przez użytkownika; nie jest to przesłanie zapisanej historii trasy. OpenStreetMap publikuje <a href="https://osmfoundation.org/wiki/Services_and_tile_users_privacy_FAQ">informacje o prywatności usług kafelkowych</a>, a OpenFreeMap — <a href="https://openfreemap.org/privacy/">politykę prywatności</a>.</td></tr>
+          <tr><td>Serwer rozkładu wybranego miasta</td><td>Pobierany jest publiczny plik GTFS lub komunikat dotyczący wybranego miasta. Serwer otrzymuje żądanie pobrania i standardowe dane połączenia. Aplikacja nie dołącza do niego współrzędnych GPS ani historii przejazdu. Źródło konkretnego miasta jest wskazane w aplikacji w sekcji „Źródła i licencje”.</td></tr>
+          <tr><td>IMGW-PIB</td><td>Aplikacja pobiera publiczne pomiary ze stacji meteorologicznych. Współrzędne GPS nie są umieszczane w żądaniu. Przy pobieraniu danych pojedynczej stacji żądanie zawiera jej identyfikator; może on wskazywać przybliżony obszar. Wybór najbliższej stacji na podstawie GPS odbywa się na urządzeniu. Źródła: <a href="https://danepubliczne.imgw.pl/api/data/meteo">pomiary meteorologiczne</a> i <a href="https://danepubliczne.imgw.pl/api/data/synop">pomiary synoptyczne</a>.</td></tr>
+          <tr><td>Radio Browser</td><td>Przy wyszukiwaniu stacji wysyłane jest wpisane hasło lub tag. Przy uruchomieniu stacji aplikacja wysyła jej identyfikator, aby pobrać adres strumienia i zarejestrować kliknięcie zgodnie z <a href="https://docs.radio-browser.info/">dokumentacją API Radio Browser</a>. Usługa otrzymuje również standardowe dane połączenia.</td></tr>
+          <tr><td>Operator wybranej stacji radiowej</td><td>Podczas odtwarzania urządzenie łączy się bezpośrednio ze strumieniem stacji. Operator otrzymuje standardowe dane połączenia, w tym adres IP. Sposób zabezpieczenia strumienia zależy od nadawcy; część stacji udostępnia strumień bez szyfrowania HTTPS.</td></tr>
+          <tr><td>Google (Gmail)</td><td>Jeśli użytkownik sam wybierze kontakt e-mail, Google przetwarza wiadomość zgodnie z <a href="https://policies.google.com/privacy">polityką prywatności Google</a>. Administrator otrzymuje adres nadawcy oraz treść i załączniki przekazane w wiadomości, aby odpowiedzieć na zgłoszenie. Korespondencja jest przechowywana do zakończenia sprawy, a następnie usuwana, chyba że jest potrzebna do ustalenia, dochodzenia lub obrony roszczeń.</td></tr>
+          <tr><td>GitHub Pages</td><td>Przy pobieraniu pliku wskazówek manewrowych serwer otrzymuje standardowe dane połączenia oraz skrót SHA-256 pobranego rozkładu GTFS, który służy do dobrania pliku dla właściwej paczki. Skrót nie zawiera współrzędnych GPS ani historii przejazdu. Podczas otwierania strony tej polityki GitHub może przetwarzać dane techniczne żądania strony zgodnie ze swoją <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">ogólną polityką prywatności</a>.</td></tr>
+          <tr><td>dane.gov.pl / GITD-CANARD</td><td>Aplikacja okresowo pobiera publiczny zbiór lokalizacji urządzeń kontrolnych. Żądanie nie zawiera bieżącej lokalizacji GPS ani historii przejazdu. Android może przesunąć termin wykonania zaplanowanej aktualizacji sieciowej.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Każda z tych usług może stosować własne okresy przechowywania i infrastrukturę, także poza Europejskim Obszarem Gospodarczym. Informacje o takim przetwarzaniu znajdują się w politykach poszczególnych dostawców. Twórca aplikacji nie ustala ich okresów przechowywania.</p>
+  </section>
+
+  <section>
+    <h2>4. Podstawa i dobrowolność</h2>
+    <p>Dane używane lokalnie przez funkcje nawigacji są przetwarzane w zakresie potrzebnym do realizacji funkcji wybranych przez użytkownika — na podstawie art. 6 ust. 1 lit. b RODO. Odpowiedź na wiadomość e-mail i prowadzenie związanej z nią korespondencji odbywają się na podstawie prawnie uzasadnionego interesu administratora polegającego na obsłudze zgłoszenia (art. 6 ust. 1 lit. f RODO). Dostęp do lokalizacji wymaga przyznania uprawnienia w Androidzie. Można je cofnąć w ustawieniach systemowych; funkcje wymagające GPS przestaną wtedy działać. Połączenia z usługami zewnętrznymi są wykonywane wtedy, gdy użytkownik korzysta z funkcji wymagającej danego źródła, lub — w przypadku aktualizacji danych CANARD — gdy Android uruchomi zaplanowane pobranie przy dostępie do sieci.</p>
+  </section>
+
+  <section>
+    <h2>5. Okres przechowywania i usuwanie</h2>
+    <p>Historia przejazdów pozostaje na urządzeniu do czasu jej ręcznego skasowania albo usunięcia wpisów starszych niż 183 dni przy uruchomieniu aplikacji. Ustawienia, wybrane miasto i ulubione stacje pozostają zapisane do czasu ich zmiany, wyczyszczenia danych aplikacji lub odinstalowania aplikacji. Baza historii jest wyłączona z kopii zapasowych Androida. Twórca aplikacji nie ma dostępu do tych danych zapisanych lokalnie.</p>
+    <p>Dane żądań sieciowych mogą być przechowywane przez zewnętrznych dostawców zgodnie z ich własnymi politykami, do których odsyłają powyższe linki. Aplikacja ani jej twórca nie określają tych okresów.</p>
+  </section>
+
+  <section>
+    <h2>6. Prawa użytkownika</h2>
+    <p>Użytkownik może żądać od administratora dostępu do danych, ich sprostowania, usunięcia lub ograniczenia przetwarzania, a także wnieść sprzeciw albo żądać przeniesienia danych — w zakresie i na zasadach przewidzianych przez RODO. W sprawach dotyczących danych przechowywanych przez administratora można skontaktować się pod adresem <a href="mailto:tomaszpoczta89@gmail.com">tomaszpoczta89@gmail.com</a>. Historię przejazdów można usunąć bezpośrednio w aplikacji. Użytkownik ma również prawo złożyć skargę do <a href="https://uodo.gov.pl/">Prezesa Urzędu Ochrony Danych Osobowych</a>.</p>
+  </section>
+
+  <section>
+    <h2>7. Zmiany polityki</h2>
+    <p>Polityka może być aktualizowana, gdy zmieni się sposób działania aplikacji lub wykorzystywane usługi. Aktualna wersja powinna być dostępna na publicznej stronie internetowej oraz z poziomu aplikacji.</p>
+  </section>
+
+  <footer>Administratorem danych związanych z aplikacją jest Tomasz Pomykała. Kontakt: <a href="mailto:tomaszpoczta89@gmail.com">tomaszpoczta89@gmail.com</a>.</footer>
+</main>
+</body>
+</html>
